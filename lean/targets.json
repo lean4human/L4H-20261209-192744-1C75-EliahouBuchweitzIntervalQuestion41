@@ -16,12 +16,12 @@
         "en": {
           "statement": "For a finite set $A$ of integers and $n\\ge 1$, let $nA$ be the set of sums of exactly $n$ elements of $A$, with repetitions allowed. Define the signed excess and the Buchweitz set by\n\n$$\n\\beta_A(n)=|nA|-(2n-1)(|A|-1),\\qquad\n\\mathcal{B}(A)=\\{n\\in\\mathbb{N}_0\\mid n\\ge 2,\\ \\beta_A(n)>0\\}.\n$$\n\nIs $\\mathcal{B}(A)$ always an interval of integers? In other words, whenever $r,t\\in\\mathcal{B}(A)$ and $r\\le s\\le t$ for an integer $s$, must $s\\in\\mathcal{B}(A)$? Does this property hold for every gapset of a numerical semigroup?",
           "title": "The Buchweitz interval question (Eliahou et al., Question 4.1)",
-          "value": "For a numerical semigroup, a positive Buchweitz excess obstructs being a Weierstrass semigroup. The interval question asks whether there can be a missing obstruction index between two indices with positive excess."
+          "value": "For a numerical semigroup of genus at least two, strictly positive Buchweitz excess of its gapset at any index of at least two rules out the semigroup being Weierstrass. The interval question asks whether an index between two members of the Buchweitz set can be absent from it."
         },
         "zh": {
           "statement": "设 $A$ 为有限整数集。对 $n\\ge 1$，令 $nA$ 为恰好取 $n$ 个 $A$ 中元素所得的和集，允许重复取元素。定义带符号的超额函数与 Buchweitz 集如下。\n\n$$\n\\beta_A(n)=|nA|-(2n-1)(|A|-1),\\qquad\n\\mathcal{B}(A)=\\{n\\in\\mathbb{N}_0\\mid n\\ge 2,\\ \\beta_A(n)>0\\}.\n$$\n\n$\\mathcal{B}(A)$ 总是整数区间吗？也就是说，若 $r,t\\in\\mathcal{B}(A)$，且整数 $s$ 满足 $r\\le s\\le t$，是否必有 $s\\in\\mathcal{B}(A)$？当 $A$ 为数值半群的缺口集时，这一性质是否总成立？",
           "title": "Buchweitz 集的区间问题（Eliahou 等人第 4.1 问）",
-          "value": "对数值半群而言，Buchweitz 超额为正给出了它成为 Weierstrass 半群的障碍。区间问题问两个超额为正的指标之间能否出现没有该障碍的指标。"
+          "value": "对属至少为二的数值半群，若其缺口集在某个至少为二的指标处的 Buchweitz 超额严格为正，该半群就不能是 Weierstrass 半群。区间问题问的是，Buchweitz 集的两个成员之间能否有一个指标不属于该集。"
         }
       },
       "source": {
@@ -33,9 +33,9 @@
         ],
         "locator": "§4, Question 4.1, printed and PDF p. 12. Both the finite-integer-set and numerical-semigroup gapset scopes.",
         "path": "README.md",
-        "prior_credit": "Eliahou, García-García, Marín-Aragón and Vigneron-Tenorio pose both forms of Question 4.1. The TrureTuring problem dossier gives a numerical-semigroup gapset with Buchweitz set $\\{2,6\\}$. The fixed TrureTuring universal realization theorem gives a formal counterexample by realizing $\\{2,4\\}$ as a Buchweitz set of a gapset. Its image in $\\mathbb{Z}$ has the same Buchweitz set.",
-        "revision": "ef6b1d151370e5ea20ca0f5e8077125dc46f8fd0",
-        "sha256": "62c839bdac14cfe5fb40dd792cf0ba2c24b59413e711ff26cd7623ab8554824a"
+        "prior_credit": "Eliahou, García-García, Marín-Aragón and Vigneron-Tenorio pose both forms of Question 4.1. Buchweitz discovered the Weierstrass obstruction that motivates the question. The Trureturing dossier records a numerical semigroup gapset whose Buchweitz set consists of two and six. The fixed Trureturing universal realization theorem supplies a gapset whose Buchweitz set consists of two and four, with three absent. Considering the same gapset as a finite set of integers preserves its Buchweitz set.",
+        "revision": "092b3ec17bb79439e5f4714417f6bb30e3715166",
+        "sha256": "a0f42a37b1696ebfd036decb6def05fcfbae1a2e3063b3f996d2a2ffad04a451"
       },
       "state": "preparing",
       "target_digest": "2915afafc66c9933df97c7e6c87c0a92ab43a54a600f6cc02c1000b96e211202"
