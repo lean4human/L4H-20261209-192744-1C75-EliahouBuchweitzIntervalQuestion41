@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At order one the sumset returns the input. The zero-order Lean extension is outside the paper’s function domain and the positive support.",
+      "clause": "sumset",
+      "conclusion": "The cardinality read by the excess is the number of distinct sums, so it agrees with the authors’ iterated sumset cardinality.",
+      "definitions": "Pointwise natural scalar multiplication on a finset is repeated pointwise addition, and finset membership forgets multiplicity of representations.",
+      "dependencies": "Mathlib pointwise finset addition supplies the sumset, and finite-set cardinality counts each resulting element once.",
+      "hypotheses": "The sumset may repeat the same summand. The additive monoid provides addition and zero, and decidable equality supports finite sets.",
+      "nonvacuity": "A finite set with a single element gives one sum at each positive order. An empty set gives zero sums at every positive order.",
+      "quantifiers": "For each finite set and each positive order, the sumset ranges over all choices of exactly that many elements.",
+      "scope_and_credit": "Section Two of the Eliahou and coauthors preprint supplies the repeated sumset operation for the integer and gapset scopes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty input has signed excess twice the order minus one for positive orders. A singleton has signed excess one.",
+      "clause": "signed-excess",
+      "conclusion": "The expression subtracts the product of twice the order minus one and the input cardinality minus one from the sumset cardinality.",
+      "definitions": "The Lean expression casts the two cardinalities and the order to the integers before any of the subtractions.",
+      "dependencies": "The expression depends on the iterated sumset and finset cardinality, with multiplication and subtraction taking place in the integers.",
+      "hypotheses": "Finiteness makes both cardinalities available. The signed expression uses no lower bound on the cardinality of the input.",
+      "nonvacuity": "The excess can be negative and the integer codomain preserves that information. The singleton case also exhibits a positive value.",
+      "quantifiers": "The authors’ excess is evaluated at each positive natural order for the given finite input set.",
+      "scope_and_credit": "Definition One point One of the source preprint gives the signed excess used by both questions in the frozen statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices zero and one are excluded before interpreting the support. The support itself may be empty or infinite.",
+      "clause": "positive-support",
+      "conclusion": "Strict positivity is equivalent to an excess of at least one for an integer. A zero or negative excess excludes that index.",
+      "definitions": "The support is a set of natural numbers defined by the conjunction of the lower bound and strictly positive signed excess.",
+      "dependencies": "The definition depends on the frozen signed excess and ordinary natural and integer order, regardless of the order on the input monoid.",
+      "hypotheses": "The input can be any finite set in the applicable additive monoid. The support uses the integer-valued excess.",
+      "nonvacuity": "The authors’ examples give both the entire ray starting at two and an empty support, so support membership has genuine variation.",
+      "quantifiers": "Membership is tested for each natural index. The lower bound restricts the support to orders at least two.",
+      "scope_and_credit": "Notation One point Two and Definition Three point One supply the support for the two input scopes in the authors’ question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal endpoints, empty supports, singletons and unbounded intervals are treated by the same between-endpoints condition.",
+      "clause": "integer-interval",
+      "conclusion": "The Lean conjunct states the universal interval assertion in the original direction. A counterexample is expressed by a proof of its negation.",
+      "definitions": "Set order connectedness means every element of the closed interval between two members belongs to the support.",
+      "dependencies": "This conjunct uses the signed excess, its positive support and Mathlib order connectedness on the natural indices.",
+      "hypotheses": "The ambient inputs may contain negative integers. Support endpoints are natural numbers at least two, hence each integer between them is also natural.",
+      "nonvacuity": "An interior missing index between two members violates the condition. The fixed realization theorem supplies two and four with three absent.",
+      "quantifiers": "The first conjunct universally quantifies over finite integer sets. Order connectedness ranges over any two support members and each index between them.",
+      "scope_and_credit": "The finite integer set scope is explicit in Question Four point One, posed by Eliahou, García-García, Marín-Aragón and Vigneron-Tenorio.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full natural-number monoid with empty gapset is permitted. No minimum genus or restriction on depth or conductor appears in the target.",
+      "clause": "gapset-definition",
+      "conclusion": "Each numerical semigroup supplies its entire gapset and every pair satisfying the Lean hypothesis is a numerical semigroup with that gapset.",
+      "definitions": "The additive submonoid packages containing zero and closure under addition. The complement equality identifies the gapset precisely.",
+      "dependencies": "This clause uses the AddSubmonoid laws, the coercions to sets of naturals and set complement in that ambient domain.",
+      "hypotheses": "The hypothesis equates the finite set with the full complement in the naturals, so the relevant submonoid has finite complement.",
+      "nonvacuity": "The full monoid and its empty complement satisfy the hypothesis. The fixed realization theorem also supplies a nontrivial eligible pair.",
+      "quantifiers": "The second conjunct ranges over every additive submonoid of the naturals and every finite set of naturals equal to its complement.",
+      "scope_and_credit": "Section One and Definition Three point One give the authors’ numerical-semigroup and gapset conventions used in Question Four point One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Low genus and empty or unbounded support are allowed by the statement. Between two eligible indices, the intermediate order is already at least two.",
+      "clause": "gapset-interval",
+      "conclusion": "Order connectedness expresses the universal gapset assertion as the second conjunct, keeping the general assertion and its specialization in the same target.",
+      "definitions": "The gapset Buchweitz set is the same positive support construction on a finite set of naturals. Its indices have the same order as in the first conjunct.",
+      "dependencies": "The statement uses the complement characterization, the signed excess, its positive support and Mathlib order connectedness.",
+      "hypotheses": "The complement condition supplies a numerical semigroup gapset. Natural iterated sums agree with their integer images under the additive inclusion.",
+      "nonvacuity": "The fixed theorem realizes the exact support consisting of two and four by a gapset. Three lies between them and witnesses the failure.",
+      "quantifiers": "For every submonoid and finite set, the interval assertion is required whenever that finite set is the full complement.",
+      "scope_and_credit": "The gapset scope belongs to the same authors and question as the finite integer scope. Specializing the later realization theorem supplies a disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f5634e09ac2aef023d28f47b41875645a20e2dcbb4566ea7846ca973db164e31",
+  "repository": "lean4human/L4H-20261209-192744-1C75-EliahouBuchweitzIntervalQuestion41",
+  "reviewer_operation": "site-review-B8TuVDhEbCK0RM04gN-zHXXMnEZud0WTR0c94jCSp9E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two scopes in Question Four point One are represented by the two universal conjuncts. The six anchored clauses cover the iterated sumset, signed excess, positive support, integer interval, full finite complement and interval property for gapsets. Definition One point One, Notation One point Two, Section Two and Definition Three point One in the fixed preprint justify these clauses. Index one belongs to the paper’s excess domain and the support starts at two, so the extension of the Lean function to zero has no effect on the question. The paper attributes the question to its four authors. Trureturing’s exact gapset realization answers the separate Question Four point Three and its specialization supplies a disproof of Question Four point One.",
+  "source_digest": "a0f42a37b1696ebfd036decb6def05fcfbae1a2e3063b3f996d2a2ffad04a451",
+  "target_id": "proposition"
+}

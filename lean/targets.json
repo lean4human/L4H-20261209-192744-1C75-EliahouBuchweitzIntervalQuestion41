@@ -24,6 +24,30 @@
           "value": "对属至少为二的数值半群，若其缺口集在某个至少为二的指标处的 Buchweitz 超额严格为正，该半群就不能是 Weierstrass 半群。区间问题问的是，Buchweitz 集的两个成员之间能否有一个指标不属于该集。"
         }
       },
+      "review": {
+        "boundary_cases": "One is outside the support. Empty and singleton inputs are allowed and can give unbounded support. Empty and singleton supports satisfy order connectedness.",
+        "correspondence": {
+          "conclusion": "For each admissible input, any index between two support members must belong to the support. Both assertions are retained as conjuncts.",
+          "correspondence": "Finsets represent finite inputs. Pointwise addition supplies the iterated sumset, casts implement signed arithmetic, and order connectedness gives the source criterion.",
+          "definitions": "The positive support at orders at least two uses the signed excess from Definition One point One, the iterated sumset from Section Two and the gapset from Definition Three point One.",
+          "hypotheses": "The general scope assumes only that the integer set is finite. The gapset scope assumes exactly a full finite complement of an additive submonoid of the naturals.",
+          "reviewer": "site-review-B8TuVDhEbCK0RM04gN-zHXXMnEZud0WTR0c94jCSp9E",
+          "scope": "The frozen target covers both parts of Question Four point One. Unimodality and universal realization are independently posed in Questions Four point Two and Four point Three.",
+          "source_statement": "The fixed preprint asks in Question Four point One whether the Buchweitz set is always an integer interval for finite integer sets, including the specific question for numerical semigroup gapsets."
+        },
+        "dependencies": "The target uses Mathlib pointwise finite sets, additive submonoids and order connectedness. The proposed disproof cites the fixed Trureturing gapset realization theorem.",
+        "domains": "General inputs are finite sets of integers, and gapsets are finite sets of naturals. Support indices are natural numbers, with membership starting at two.",
+        "evidence": {
+          "audit_sha256": "d8d5b1cd9ce009c1a14d25329622d91a7f6c6d8772b84a69b85418a15bfae854",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f5634e09ac2aef023d28f47b41875645a20e2dcbb4566ea7846ca973db164e31"
+        },
+        "nonvacuity": "The universal quantifiers range over actual finite sets and numerical semigroups. A gapset of the fixed realization theorem gives two supported endpoints with a missing intermediate index.",
+        "preparer": "site-publication-092b3ec17bb79439e5f4714417f6bb30e3715166",
+        "reviewer": "site-review-B8TuVDhEbCK0RM04gN-zHXXMnEZud0WTR0c94jCSp9E",
+        "source_sha256": "a0f42a37b1696ebfd036decb6def05fcfbae1a2e3063b3f996d2a2ffad04a451",
+        "target_digest": "2915afafc66c9933df97c7e6c87c0a92ab43a54a600f6cc02c1000b96e211202"
+      },
       "source": {
         "authors": [
           "Shalom Eliahou",
@@ -37,7 +61,7 @@
         "revision": "092b3ec17bb79439e5f4714417f6bb30e3715166",
         "sha256": "a0f42a37b1696ebfd036decb6def05fcfbae1a2e3063b3f996d2a2ffad04a451"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2915afafc66c9933df97c7e6c87c0a92ab43a54a600f6cc02c1000b96e211202"
     }
   }

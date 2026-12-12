@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite set $A$ of integers and $n\\ge 1$, let $nA$ be the set of sums of exactly $n$ elements of $A$, with repetitions allowed.",
+      "id": "sumset",
+      "lean_fragment": "def buchweitzIntervalBeta {α : Type} [DecidableEq α] [AddMonoid α]\n    (A : Finset α) (n : ℕ) : ℤ :=\n  ((n • A).card : ℤ) - (2 * (n : ℤ) - 1) * ((A.card : ℤ) - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\beta_A(n)=|nA|-(2n-1)(|A|-1),\\qquad",
+      "id": "signed-excess",
+      "lean_fragment": "def buchweitzIntervalBeta {α : Type} [DecidableEq α] [AddMonoid α]\n    (A : Finset α) (n : ℕ) : ℤ :=\n  ((n • A).card : ℤ) - (2 * (n : ℤ) - 1) * ((A.card : ℤ) - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal{B}(A)=\\{n\\in\\mathbb{N}_0\\mid n\\ge 2,\\ \\beta_A(n)>0\\}.",
+      "id": "positive-support",
+      "lean_fragment": "def buchweitzIntervalSet {α : Type} [DecidableEq α] [AddMonoid α]\n    (A : Finset α) : Set ℕ :=\n  {n | 2 ≤ n ∧ 0 < buchweitzIntervalBeta A n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\mathcal{B}(A)$ always an interval of integers? In other words, whenever $r,t\\in\\mathcal{B}(A)$ and $r\\le s\\le t$ for an integer $s$, must $s\\in\\mathcal{B}(A)$?",
+      "id": "integer-interval",
+      "lean_fragment": "  (∀ A : Finset ℤ, Set.OrdConnected (buchweitzIntervalSet A))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A numerical semigroup is a subset $S\\subseteq\\mathbb{N}_0$ containing $0$, closed under addition and with finite complement. Its gapset is $G=\\mathbb{N}_0\\setminus S$.",
+      "id": "gapset-definition",
+      "lean_fragment": "  (∀ (S : AddSubmonoid ℕ) (G : Finset ℕ),\n    (G : Set ℕ) = (S : Set ℕ)ᶜ → Set.OrdConnected (buchweitzIntervalSet G))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does this property hold for every gapset of a numerical semigroup?",
+      "id": "gapset-interval",
+      "lean_fragment": "  (∀ (S : AddSubmonoid ℕ) (G : Finset ℕ),\n    (G : Set ℕ) = (S : Set ℕ)ᶜ → Set.OrdConnected (buchweitzIntervalSet G))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-092b3ec17bb79439e5f4714417f6bb30e3715166",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states both interval assertions. It uses the signed excess of exactly repeated sums, then asks for every support to contain each index between any two of its members.",
+      "credit": "Shalom Eliahou, Juan Ignacio García-García, Daniel Marín-Aragón and Alberto Vigneron-Tenorio posed both parts of Question Four point One. Ragnar-Olaf Buchweitz discovered the Weierstrass obstruction. The Trureturing dossier records an explicit gapset with support at two and six. The fixed Trureturing theorem answering Question Four point Three supplies another gapset with support at two and four, omitting three. The same witness gives a finite integer set.",
+      "motivation": "For a numerical semigroup of genus at least two, positive Buchweitz excess at an order of at least two obstructs being Weierstrass. The interval question asks whether a missing order can occur between two members of the Buchweitz set.",
+      "statement": "For a finite set $A$ of integers and $n\\ge 1$, let $nA$ be the set of sums of exactly $n$ elements of $A$, with repetitions allowed. Define the signed excess and the Buchweitz set by\n\n$$\n\\beta_A(n)=|nA|-(2n-1)(|A|-1),\\qquad\n\\mathcal{B}(A)=\\{n\\in\\mathbb{N}_0\\mid n\\ge 2,\\ \\beta_A(n)>0\\}.\n$$\n\nIs $\\mathcal{B}(A)$ always an interval of integers? In other words, whenever $r,t\\in\\mathcal{B}(A)$ and $r\\le s\\le t$ for an integer $s$, must $s\\in\\mathcal{B}(A)$? Does this property hold for every gapset of a numerical semigroup?",
+      "title": "The Buchweitz interval question (Eliahou et al., Question 4.1)"
+    },
+    "zh": {
+      "contribution": "Lean 目标保留有限整数集和数值半群缺口集两种情形。它用恰定项数的和集定义带符号超额，并要求任意两个正支集成员之间的每个指标也属于该支集。",
+      "credit": "Shalom Eliahou、Juan Ignacio García-García、Daniel Marín-Aragón 和 Alberto Vigneron-Tenorio 提出第 4.1 问的两种情形。Ragnar-Olaf Buchweitz 发现了 Weierstrass 障碍。Trureturing 档案记载了支集恰由二和六组成的显式反例。Trureturing 回答第 4.3 问的固定定理也给出支集恰由二和四组成的缺口集，其间缺少三。同一缺口集可视作有限整数集。",
+      "motivation": "对属至少为二的数值半群，缺口集在某个至少为二的阶数处若有严格为正的 Buchweitz 超额，该半群便不能是 Weierstrass 半群。原问题询问 Buchweitz 集的两个成员之间能否有一个缺失的阶数。",
+      "statement": "设 $A$ 为有限整数集。对 $n\\ge 1$，令 $nA$ 为恰好取 $n$ 个 $A$ 中元素所得的和集，允许重复取元素。定义带符号的超额函数与 Buchweitz 集如下。\n\n$$\n\\beta_A(n)=|nA|-(2n-1)(|A|-1),\\qquad\n\\mathcal{B}(A)=\\{n\\in\\mathbb{N}_0\\mid n\\ge 2,\\ \\beta_A(n)>0\\}.\n$$\n\n$\\mathcal{B}(A)$ 总是整数区间吗？也就是说，若 $r,t\\in\\mathcal{B}(A)$，且整数 $s$ 满足 $r\\le s\\le t$，是否必有 $s\\in\\mathcal{B}(A)$？当 $A$ 为数值半群的缺口集时，这一性质是否总成立？",
+      "title": "Buchweitz 集的区间问题（Eliahou 等人第 4.1 问）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-192744-1C75-EliahouBuchweitzIntervalQuestion41",
+  "review_scope": {
+    "boundary_cases": "One is outside the support. Empty and singleton inputs are allowed and can give unbounded support. Empty and singleton supports satisfy order connectedness.",
+    "correspondence": {
+      "conclusion": "For each admissible input, any index between two support members must belong to the support. Both assertions are retained as conjuncts.",
+      "correspondence": "Finsets represent finite inputs. Pointwise addition supplies the iterated sumset, casts implement signed arithmetic, and order connectedness gives the source criterion.",
+      "definitions": "The positive support at orders at least two uses the signed excess from Definition One point One, the iterated sumset from Section Two and the gapset from Definition Three point One.",
+      "hypotheses": "The general scope assumes only that the integer set is finite. The gapset scope assumes exactly a full finite complement of an additive submonoid of the naturals.",
+      "reviewer": "site-review-B8TuVDhEbCK0RM04gN-zHXXMnEZud0WTR0c94jCSp9E",
+      "scope": "The frozen target covers both parts of Question Four point One. Unimodality and universal realization are independently posed in Questions Four point Two and Four point Three.",
+      "source_statement": "The fixed preprint asks in Question Four point One whether the Buchweitz set is always an integer interval for finite integer sets, including the specific question for numerical semigroup gapsets."
+    },
+    "dependencies": "The target uses Mathlib pointwise finite sets, additive submonoids and order connectedness. The proposed disproof cites the fixed Trureturing gapset realization theorem.",
+    "domains": "General inputs are finite sets of integers, and gapsets are finite sets of naturals. Support indices are natural numbers, with membership starting at two.",
+    "nonvacuity": "The universal quantifiers range over actual finite sets and numerical semigroups. A gapset of the fixed realization theorem gives two supported endpoints with a missing intermediate index.",
+    "preparer": "site-publication-092b3ec17bb79439e5f4714417f6bb30e3715166",
+    "reviewer": "site-review-B8TuVDhEbCK0RM04gN-zHXXMnEZud0WTR0c94jCSp9E",
+    "source_sha256": "a0f42a37b1696ebfd036decb6def05fcfbae1a2e3063b3f996d2a2ffad04a451",
+    "target_digest": "2915afafc66c9933df97c7e6c87c0a92ab43a54a600f6cc02c1000b96e211202"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shalom Eliahou",
+      "Juan Ignacio García-García",
+      "Daniel Marín-Aragón",
+      "Alberto Vigneron-Tenorio"
+    ],
+    "locator": "§4, Question 4.1, printed and PDF p. 12. Both the finite-integer-set and numerical-semigroup gapset scopes.",
+    "path": "README.md",
+    "prior_credit": "Eliahou, García-García, Marín-Aragón and Vigneron-Tenorio pose both forms of Question 4.1. Buchweitz discovered the Weierstrass obstruction that motivates the question. The Trureturing dossier records a numerical semigroup gapset whose Buchweitz set consists of two and six. The fixed Trureturing universal realization theorem supplies a gapset whose Buchweitz set consists of two and four, with three absent. Considering the same gapset as a finite set of integers preserves its Buchweitz set.",
+    "revision": "092b3ec17bb79439e5f4714417f6bb30e3715166",
+    "sha256": "a0f42a37b1696ebfd036decb6def05fcfbae1a2e3063b3f996d2a2ffad04a451"
+  },
+  "source_digest": "a0f42a37b1696ebfd036decb6def05fcfbae1a2e3063b3f996d2a2ffad04a451",
+  "sources": {
+    "README.md": {
+      "sha256": "a0f42a37b1696ebfd036decb6def05fcfbae1a2e3063b3f996d2a2ffad04a451"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Pointwise.Finset.Basic\nimport Mathlib.Algebra.Group.Submonoid.Defs\nimport Mathlib.Order.Interval.Set.OrdConnected\n\nopen scoped Pointwise\n\n/-- The signed Buchweitz excess for the sum of exactly `n` terms. -/\ndef buchweitzIntervalBeta {α : Type} [DecidableEq α] [AddMonoid α]\n    (A : Finset α) (n : ℕ) : ℤ :=\n  ((n • A).card : ℤ) - (2 * (n : ℤ) - 1) * ((A.card : ℤ) - 1)\n\n/-- The positive support of the Buchweitz excess at indices at least two. -/\ndef buchweitzIntervalSet {α : Type} [DecidableEq α] [AddMonoid α]\n    (A : Finset α) : Set ℕ :=\n  {n | 2 ≤ n ∧ 0 < buchweitzIntervalBeta A n}\n\n/-- Question 4.1 for finite integer sets and for gapsets of numerical semigroups. -/\ndef wishpool_target_prop : Prop :=\n  (∀ A : Finset ℤ, Set.OrdConnected (buchweitzIntervalSet A)) ∧\n  (∀ (S : AddSubmonoid ℕ) (G : Finset ℕ),\n    (G : Set ℕ) = (S : Set ℕ)ᶜ → Set.OrdConnected (buchweitzIntervalSet G))\n",
+    "state": "preparing",
+    "target_digest": "2915afafc66c9933df97c7e6c87c0a92ab43a54a600f6cc02c1000b96e211202"
+  },
+  "target_id": "proposition"
+}
